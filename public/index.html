@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plateau High Zone 🎭 — Where Real Conversations Live</title>
+  <meta name="description" content="PHZ is a private, real-time messaging platform built for your community. Fast, clean, and beautifully designed." />
+  <meta property="og:title" content="Plateau High Zone 🎭" />
+  <meta property="og:description" content="PHZ — Where Real Conversations Live" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --phz-blue:     #2563EB;
+      --phz-blue-lt:  #3B82F6;
+      --phz-navy:     #0D1B2A;
+      --phz-charcoal: #1A2535;
+      --phz-card:     #1E2D3F;
+      --phz-muted:    #2B3E52;
+      --phz-border:   rgba(255,255,255,0.08);
+      --phz-white:    #F0F6FF;
+      --phz-grey:     #8BA3BB;
+      --phz-green:    #22C55E;
+      --phz-amber:    #F59E0B;
+      --radius:       16px;
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--phz-navy);
+      color: var(--phz-white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 64px;
+      background: rgba(13,27,42,0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--phz-border);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-brand .logo {
+      width: 32px; height: 32px;
+      background: var(--phz-blue);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--phz-grey);
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--phz-white); }
+
+    .nav-cta {
+      background: var(--phz-blue);
+      color: #fff !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 100px;
+      font-weight: 500 !important;
+      font-size: 0.875rem !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--phz-blue-lt) !important; transform: translateY(-1px); }
+
+    .nav-mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-mobile-toggle span {
+      width: 24px; height: 2px;
+      background: var(--phz-white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px clamp(1.5rem, 5vw, 4rem) 80px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse at center, rgba(37,99,235,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37,99,235,0.15);
+      border: 1px solid rgba(37,99,235,0.35);
+      color: var(--phz-blue-lt);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 1.75rem;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--phz-blue-lt);
+      animation: pulse 2s infinite;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .hero-title .accent {
+      background: linear-gradient(135deg, #60A5FA, var(--phz-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--phz-grey);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--phz-blue);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      padding: 0.8rem 1.8rem;
+      border-radius: 100px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--phz-blue-lt);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(37,99,235,0.4);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--phz-grey);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 400;
+      padding: 0.8rem 1.8rem;
+      border-radius: 100px;
+      border: 1px solid var(--phz-border);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover { color: var(--phz-white); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+    .hero-mockup {
+      margin-top: 5rem;
+      display: flex;
+      justify-content: center;
+      animation: fadeUp 0.6s 0.45s ease both;
+    }
+
+    .mockup-phone {
+      width: 320px;
+      background: var(--phz-charcoal);
+      border-radius: 28px;
+      border: 1.5px solid var(--phz-border);
+      overflow: hidden;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05) inset;
+    }
+
+    .mockup-header {
+      background: var(--phz-blue);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mockup-header-info { flex: 1; }
+    .mockup-header-info .name { font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: #fff; }
+    .mockup-header-info .online { font-size: 0.7rem; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 4px; }
+    .mockup-header-info .online::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--phz-green); display: inline-block; }
+
+    .mockup-body {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #131E2B;
+      min-height: 280px;
+    }
+
+    .msg-date { text-align: center; font-size: 0.65rem; color: var(--phz-grey); background: rgba(255,255,255,0.05); display: inline-block; padding: 2px 10px; border-radius: 100px; margin: 0 auto; }
+
+    .msg { display: flex; flex-direction: column; max-width: 75%; }
+    .msg.sent { align-self: flex-end; align-items: flex-end; }
+    .msg.recv { align-self: flex-start; align-items: flex-start; }
+
+    .msg-bubble { padding: 8px 12px; font-size: 0.8rem; line-height: 1.45; }
+    .msg.sent .msg-bubble { background: var(--phz-blue); color: #fff; border-radius: 16px 16px 4px 16px; }
+    .msg.recv .msg-bubble { background: var(--phz-card); color: var(--phz-white); border-radius: 16px 16px 16px 4px; }
+
+    .msg-meta { font-size: 0.6rem; color: var(--phz-grey); margin-top: 2px; display: flex; align-items: center; gap: 3px; }
+    .msg.sent .msg-meta { color: rgba(255,255,255,0.45); }
+    .msg-reaction { margin-top: 4px; background: rgba(255,255,255,0.08); border-radius: 100px; padding: 2px 7px; font-size: 0.7rem; border: 1px solid rgba(255,255,255,0.12); }
+
+    .mockup-input { background: var(--phz-charcoal); border-top: 1px solid var(--phz-border); padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+    .mockup-input-field { flex: 1; background: rgba(255,255,255,0.06); border-radius: 100px; padding: 7px 14px; font-size: 0.75rem; color: var(--phz-grey); }
+    .mockup-send { width: 32px; height: 32px; background: var(--phz-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .stats-bar { display: flex; justify-content: center; gap: 3rem; padding: 2.5rem clamp(1.5rem,5vw,4rem); border-top: 1px solid var(--phz-border); border-bottom: 1px solid var(--phz-border); background: rgba(255,255,255,0.01); }
+    .stat { text-align: center; }
+    .stat-value { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--phz-white); }
+    .stat-label { font-size: 0.75rem; color: var(--phz-grey); margin-top: 2px; }
+
+    .section { max-width: 1100px; margin: 0 auto; padding: 6rem clamp(1.5rem,5vw,4rem); text-align: center; }
+    .section-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--phz-blue-lt); margin-bottom: 1rem; }
+    .section-title { font-family: var(--font-display); font-size: clamp(2rem,4vw,3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1rem; line-height: 1.1; }
+    .section-sub { font-size: 1.05rem; color: var(--phz-grey); max-width: 560px; margin: 0 auto 3rem; font-weight: 300; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; text-align: left; }
+    .feature-card { background: var(--phz-card); border: 1px solid var(--phz-border); border-radius: var(--radius); padding: 1.5rem; transition: border-color 0.2s, transform 0.2s; }
+    .feature-card:hover { border-color: rgba(37,99,235,0.35); transform: translateY(-2px); }
+    .feature-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+    .feature-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+    .feature-desc { font-size: 0.875rem; color: var(--phz-grey); line-height: 1.6; }
+
+    .steps-section { background: rgba(37,99,235,0.04); border-top: 1px solid var(--phz-border); border-bottom: 1px solid var(--phz-border); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap: 2rem; text-align: left; }
+    .step-num { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; color: rgba(37,99,235,0.3); margin-bottom: 0.5rem; }
+    .step-title { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .step-desc { font-size: 0.875rem; color: var(--phz-grey); line-height: 1.6; }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 1.25rem; text-align: left; }
+    .testimonial-card { background: var(--phz-card); border: 1px solid var(--phz-border); border-radius: var(--radius); padding: 1.5rem; }
+    .testimonial-stars { color: var(--phz-amber); font-size: 0.85rem; margin-bottom: 0.75rem; }
+    .testimonial-text { font-size: 0.9rem; color: var(--phz-white); line-height: 1.65; margin-bottom: 1.25rem; font-style: italic; opacity: 0.9; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+    .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--phz-blue); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0; }
+    .author-name { font-weight: 600; font-size: 0.875rem; }
+    .author-role { font-size: 0.75rem; color: var(--phz-grey); }
+
+    .cta-section { background: linear-gradient(135deg, rgba(37,99,235,0.12) 0%, transparent 60%); border-top: 1px solid var(--phz-border); padding: 6rem clamp(1.5rem,5vw,4rem); }
+    .cta-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+
+    footer { border-top: 1px solid var(--phz-border); padding: 2rem clamp(1.5rem,5vw,4rem); }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; }
+    .footer-credit { font-size: 0.8rem; color: var(--phz-grey); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { font-size: 0.8rem; color: var(--phz-grey); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--phz-white); }
+
+    .mobile-nav { display: none; position: fixed; top: 64px; left: 0; right: 0; background: var(--phz-charcoal); border-bottom: 1px solid var(--phz-border); padding: 1rem 1.5rem; flex-direction: column; gap: 0.75rem; z-index: 99; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-size: 0.9rem; color: var(--phz-grey); padding: 0.5rem 0; border-bottom: 1px solid var(--phz-border); }
+    .mobile-nav a:last-child { border-bottom: none; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-mobile-toggle { display: flex; }
+      .stats-bar { gap: 1.5rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+      .mockup-phone { width: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+          <path d="M2 18 L8 8 L12 13 L17 5 L22 18 Z" fill="white" fill-opacity="0.95"/>
+          <rect x="9" y="14" width="6" height="4" rx="1" fill="white" fill-opacity="0.4"/>
+        </svg>
+      </div>
+      Plateau High Zone🎭
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="/app" class="nav-cta">Launch App</a></li>
+    </ul>
+
+    <div class="nav-mobile-toggle" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#features" onclick="toggleMobileNav()">Features</a>
+    <a href="#how-it-works" onclick="toggleMobileNav()">How It Works</a>
+    <a href="#community" onclick="toggleMobileNav()">Community</a>
+    <a href="/app" style="color: var(--phz-blue-lt); font-weight:500;">Launch App →</a>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Now live — PHZ v2 is here
+      </div>
+
+      <h1 class="hero-title">
+        Where Real<br/>
+        <span class="accent">Conversations</span><br/>
+        Live
+      </h1>
+
+      <p class="hero-sub">
+        PHZ is a private, beautifully designed messaging platform built for your community.
+        Fast. Secure. Genuinely yours.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/app" class="btn-primary">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm3.707 6.293l-4 4a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L9 10.586l3.293-3.293a1 1 0 011.414 1.414z"/></svg>
+          Get Started Free
+        </a>
+        <a href="#features" class="btn-ghost">Explore Features →</a>
+      </div>
+
+      <div class="hero-mockup">
+        <div class="mockup-phone">
+          <div class="mockup-header">
+            <div class="mockup-header-info">
+              <div class="name">PHZ Community 🎭</div>
+              <div class="online">3 members online</div>
+            </div>
+          </div>
+          <div class="mockup-body">
+            <div class="msg-date">Today</div>
+            <div class="msg recv">
+              <div class="msg-bubble">Hey! Welcome to Plateau High Zone 👋</div>
+              <div class="msg-meta">Andy · 9:41 AM</div>
+            </div>
+            <div class="msg sent">
+              <div class="msg-bubble">This app is 🔥 the interface is clean!</div>
+              <div class="msg-meta">9:42 AM ✓✓</div>
+              <div class="msg-reaction">❤️ 2</div>
+            </div>
+            <div class="msg recv">
+              <div class="msg-bubble">Voice messages, reactions, dark mode… PHZ has it all 🎭</div>
+              <div class="msg-meta">Adricke · 9:43 AM</div>
+            </div>
+            <div class="msg sent">
+              <div class="msg-bubble">Finally a real community messenger!</div>
+              <div class="msg-meta">9:44 AM ✓✓</div>
+            </div>
+          </div>
+          <div class="mockup-input">
+            <div class="mockup-input-field">Message PHZ Community…</div>
+            <div class="mockup-send">
+              <svg viewBox="0 0 20 20" fill="white" width="14" height="14">
+                <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat reveal"><div class="stat-value">100%</div><div class="stat-label">Private &amp; Yours</div></div>
+    <div class="stat reveal" style="transition-delay:0.1s"><div class="stat-value">Real-time</div><div class="stat-label">Powered by Supabase</div></div>
+    <div class="stat reveal" style="transition-delay:0.2s"><div class="stat-value">v2</div><div class="stat-label">Latest Build</div></div>
+    <div class="stat reveal" style="transition-delay:0.3s"><div class="stat-value">0</div><div class="stat-label">Ads, Ever</div></div>
+  </div>
+
+  <section class="section" id="features">
+    <div class="section-label reveal">What's inside PHZ v2</div>
+    <h2 class="section-title reveal">Every feature you actually need</h2>
+    <p class="section-sub reveal">Built to feel native. Designed to disappear into your workflow.</p>
+    <div class="features-grid">
+      <div class="feature-card reveal"><div class="feature-icon">💬</div><div class="feature-title">Real-time Messaging</div><div class="feature-desc">Messages appear instantly via Supabase Realtime. No refresh, no lag.</div></div>
+      <div class="feature-card reveal" style="transition-delay:0.05s"><div class="feature-icon">⚡</div><div class="feature-title">Reactions &amp; Replies</div><div class="feature-desc">React with 6 quick emojis or reply with a quoted context block.</div></div>
+      <div class="feature-card reveal" style="transition-delay:0.1s"><div class="feature-icon">🗑️</div><div class="feature-title">Delete / Unsend</div><div class="feature-desc">Sent something by mistake? Unsend it. Replaced with "This message was deleted".</div></div>
+      <div class="feature-card reveal" style="transition-delay:0.15s"><div class="feature-icon">🎤</div><div class="feature-title">Voice Messages</div><div class="feature-desc">Tap mic to record. Voice messages stream directly in chat with a progress player.</div></div>
+      <div class="feature-card reveal" style="transition-delay:0.2s"><div class="feature-icon">🖼️</div><div class="feature-title">Image Lightbox</div><div class="feature-desc">Tap any shared photo for a full-screen lightbox. No new browser tabs.</div></div>
+      <div class="feature-card reveal" style="transition-delay:0.25s"><div class="feature-icon">👥</div><div class="feature-title">Group Chats</div><div class="feature-desc">Create groups, manage members, rename from the Group Info sheet in-app.</div></div>
+      <div class="feature-card reveal" style="transition-delay:0.3s"><div class="feature-icon">🌙</div><div class="feature-title">Dark Mode</div><div class="feature-desc">Deep navy dark theme, soft blue-white light theme. Toggle from Settings.</div></div>
+      <div class="feature-card reveal" style="transition-delay:0.35s"><div class="feature-icon">🟢</div><div class="feature-title">Live Presence</div><div class="feature-desc">Green dot for online, last-seen time for offline. Visibility-aware.</div></div>
+      <div class="feature-card reveal" style="transition-delay:0.4s"><div class="feature-icon">🔍</div><div class="feature-title">Message Search</div><div class="feature-desc">In-conversation search with highlight. Find anything instantly.</div></div>
+    </div>
+  </section>
+
+  <div class="steps-section" id="how-it-works">
+    <div class="section" style="max-width:1200px;margin:0 auto;">
+      <div class="section-label reveal">Simple by design</div>
+      <h2 class="section-title reveal">Up and running in minutes</h2>
+      <p class="section-sub reveal">PHZ is designed to get you chatting as fast as possible.</p>
+      <div class="steps-grid">
+        <div class="step reveal"><div class="step-num">01</div><div class="step-title">Sign Up</div><div class="step-desc">Choose a username and password. No email required, no confirmation. You're in immediately.</div></div>
+        <div class="step reveal" style="transition-delay:0.1s"><div class="step-num">02</div><div class="step-title">Find Your People</div><div class="step-desc">Browse online users, start a private chat or create a group.</div></div>
+        <div class="step reveal" style="transition-delay:0.2s"><div class="step-num">03</div><div class="step-title">Start Chatting</div><div class="step-desc">Send text, images, voice messages, and files. React, reply, and unsend.</div></div>
+        <div class="step reveal" style="transition-delay:0.3s"><div class="step-num">04</div><div class="step-title">Make It Yours</div><div class="step-desc">Set dark mode, update your bio, customize your profile.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" id="community">
+    <div class="section-label reveal">From the community</div>
+    <h2 class="section-title reveal">PHZ users love it</h2>
+    <p class="section-sub reveal">Here's what early users are saying about PHZ v2.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"Finally an app that doesn't feel like it was built by a committee. PHZ is clean, fast, and actually fun to use."</div>
+        <div class="testimonial-author"><div class="author-avatar">K</div><div><div class="author-name">Kwame O.</div><div class="author-role">Community Lead</div></div></div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.1s">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"The dark mode is 🔥 and the voice messages work perfectly. My group has been using it daily since v2 launched."</div>
+        <div class="testimonial-author"><div class="author-avatar" style="background:#7C3AED">A</div><div><div class="author-name">Amara D.</div><div class="author-role">Student Group Admin</div></div></div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.2s">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-text">"No ads, no tracking, no nonsense. PHZ is exactly what a private community messenger should be."</div>
+        <div class="testimonial-author"><div class="author-avatar" style="background:#059669">T</div><div><div class="author-name">Temi F.</div><div class="author-role">Developer</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="section-label reveal">Ready?</div>
+      <h2 class="section-title reveal" style="max-width:100%;text-align:center;">Join the Plateau<br/>High Zone today</h2>
+      <p class="section-sub reveal" style="margin:0 auto 2rem;text-align:center;">Your community is waiting. No email. No ads. Just you and your people.</p>
+      <div class="hero-actions reveal">
+        <a href="/app" class="btn-primary">Start Chatting Free →</a>
+        <a href="#features" class="btn-ghost">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div style="width:28px;height:28px;border-radius:8px;background:var(--phz-blue);display:flex;align-items:center;justify-content:center;">
+          <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+            <path d="M2 18 L8 8 L12 13 L17 5 L22 18 Z" fill="white" fill-opacity="0.95"/>
+            <rect x="9" y="14" width="6" height="4" rx="1" fill="white" fill-opacity="0.4"/>
+          </svg>
+        </div>
+        Plateau High Zone 🎭
+      </div>
+      <div class="footer-credit"><em>Created by</em> <strong>ᴀᴅʀɪᴄᴋᴇ ✦ ᴀɴᴅʏ🎭</strong></div>
+      <ul class="footer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#community">Community</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileNav() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const sections = document.querySelectorAll('section[id], div[id]');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 80;
+      sections.forEach(s => {
+        const top = s.offsetTop, h = s.offsetHeight;
+        const link = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+        if (link) link.style.color = (y >= top && y < top + h) ? 'var(--phz-white)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
